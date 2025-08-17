@@ -1,1 +1,1 @@
-Welcome to the bufferlo wiki!
+# User Contributed Configurations and Tips
