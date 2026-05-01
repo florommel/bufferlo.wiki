@@ -5,6 +5,7 @@
 If using emacs-mac builds that supports native MacOS tabs which are treated as frames in emacs-mac, you can do this with the following advice when Bufferlo frame is created:
 
 ```elisp
+  (setq bufferlo-prefer-local-buffers 'frames)
   (advice-add #'bufferlo--make-frame :around
               (defun my/bufferlo--in-mac-tabs (orig &rest r)
                 (when (eq bufferlo-prefer-local-buffers 'frames)
