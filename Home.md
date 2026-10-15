@@ -96,11 +96,11 @@ If using [Centaur Tabs](https://github.com/ema2159/centaur-tabs), you can limit 
   (setq centaur-tabs-buffer-groups-function #'my/centaur-tabs-buffer-groups)
 ```
 
-## Allow `save-place-mode` to have full control over point in a bookmark
+## Allow `save-place-mode` to have total control over points in a bookmark
 
 The setting `bufferlo-bookmark-inhibit-bookmark-point` prevents buffer `point` from being included the bufferlo bookmark.  This allows `save-place-mode` to restore the last visited `point` in the buffer list.  
 
-However, separately, the bookmark saves and restores window configuration will save and restore `window-point`, placing their cursor to position at bookmark save time, not the most-recently visited `point` of `save-place`.  This snippet will make those visible windows for file buffers use save-place-mode to restore their cursor to the most recently visited point.
+However, separately, the bookmark saves and restores window configuration that will save and restore `window-point`, placing their cursor to position it was at bookmark save time, not the most-recently visited `point` of `save-place`.  This snippet will make those visible windows for file buffers use save-place-mode to restore their cursor to the most recently visited point.
 
 ``` elisp
   (defun my/bufferlo-restore-save-places (_bookmark-name
