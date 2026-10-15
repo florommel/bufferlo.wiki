@@ -95,3 +95,33 @@ If using [Centaur Tabs](https://github.com/ema2159/centaur-tabs), you can limit 
 
   (setq centaur-tabs-buffer-groups-function #'my/centaur-tabs-buffer-groups)
 ```
+
+## Allow `save-place-mode` to have full control over point in a bookmark
+
+The setting `bufferlo-bookmark-inhibit-bookmark-point` prevents buffer `point` from being included the bufferlo bookmark.  This allows `save-place-mode` to restore the last visited `point` in the buffer list.  
+
+However, separately, the bookmark saves and restores window configuration will save and restore `window-point`, placing their cursor to position at bookmark save time, not the most-recently visited `point` of `save-place`.  This snippet will make those visible windows for file buffers use save-place-mode to restore their cursor to the most recently visited point.
+
+``` elisp
+  (defun my/bufferlo-restore-save-places (_bookmark-name
+                                          _effective-bookmark-name
+                                          _tab
+                                          _restored-buffer-names
+                                          _skipped-buffer-names)
+    "Re-apply save-place positions after a bufferlo tab bookmark load.
+`bufferlo--bookmark-tab-handler' finishes with `window-state-put',
+which sets each window's point from the window state saved in the
+bookmark, clobbering the position save-place restored during
+`find-file'.  Runs on `bufferlo-bookmark-tab-handler-functions',
+which fires after the window state is applied, with the restored
+tab's windows live — so walking the window list covers exactly the
+restored buffers, including any renamed by uniquify."
+    (when save-place-mode
+      (dolist (window (window-list nil 'no-minibuf))
+        (with-selected-window window
+          (when buffer-file-name
+            (save-place-find-file-hook))))))
+
+  (add-hook 'bufferlo-bookmark-tab-handler-functions
+            #'my/bufferlo-restore-save-places)
+```
